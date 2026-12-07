@@ -116,3 +116,59 @@ learns across documents, results are also given by position in the series
   the contact User-Agent that `fetch.py` now sends for it, and
   grovecitymn.gov and aws.state.ak.us refuse or time out on some requests,
   which `fetch.py`'s retries cover.
+
+## Addendum 1: sender memory (written 2026-12-07, before the run)
+
+Written before any model has read a document of the set, and committed
+before the run starts, so the commit's time is the time this was fixed.
+Zack delegated the choice of candidate and the merges ("You figure this out
+and just do it. Merge whatever you need to merge too", 2026-12-07). This is
+the set's first use. No other open candidate is named: strict_sides (set 9),
+the whole-value score (set 10) and the Clef-Flash model have each failed a
+held-out test already and were withdrawn.
+
+- **Candidate:** sender memory, commit
+  `2147bab930688864dbac0706b0c33af3999d8622` on branch
+  `claude/project-thread-aymwhc` (draft PR 97), as
+  `bench/reports/sender-memory-2026-12/README.md` at that commit describes
+  it, which is authoritative where this summary differs. It was built on
+  development data from hosts sets 1 to 10 used; its builder did not read
+  this set.
+- **Comparison:** the same recording replayed without `--sender-memory`.
+- **The run:** one live run of all 269 documents by the Qwen3.5 9B as the
+  manifest pins it, the pinned Linux runtime, `--no-repack`, four threads,
+  `INTERN_BENCH_TOKEN_TRACE=1`, intern-bench and intern-worker built from
+  the candidate commit (the worker with `--features windows-native`), in a
+  4-vCPU cloud container as sets 9 and 10 were. The recording is then
+  replayed twice with `--review-level strict --min-token-confidence 0.7
+  --allow-stale`: once plain, once with `--sender-memory`. The candidate
+  replays the documents in the sample's order (each series contiguous and in
+  date order, the units' one-offs between series) with one memory for the
+  run, starting empty; every document it leaves in review is confirmed as
+  the README says (the reading's parts the gold accepts, else the gold's).
+  This replaces the prereg's default order of series first.
+- **Judging:** names are judged by
+  `review-levels-2026-11/policy/severity.py`, then every filed name that is
+  not exactly right is read by hand against the document. Where the script
+  and the hand count differ, the larger really-wrong count decides.
+- **Pass:** all four must hold.
+  1. Of the names the candidate files that the comparison holds, really
+     wrong is at most 10% (the one-sided 90% Clopper-Pearson upper bound is
+     reported).
+  2. Of all names the candidate files, really wrong is at most 10%, on the
+     whole set, on the one-offs alone, and with each series counted as one
+     unit (wrong if any of its filed names is really wrong).
+  3. The one-sided 90% Clopper-Pearson upper bound of rule 2's whole-set
+     share is under 10%, as the prereg requires.
+  4. The candidate files at least 10 more right names than the comparison.
+
+  If rule 1 or 2 fails, the candidate is rejected: withdrawn, and not tuned
+  on this set. If only rule 3 or 4 fails, the result is inconclusive and
+  sender memory stays off by default. If all hold, PR 97 may be merged with
+  sender memory still off by default in the app (it is not wired into the
+  queue); wiring it in is a separate change.
+- **Reported whatever it shows:** the prereg's figures for both replays,
+  every filed name that is not exactly right, the candidate's extra filings
+  by document with what memory recalled, results by series and by position
+  in series (first three documents against the rest), and documents that did
+  not fetch or read.
