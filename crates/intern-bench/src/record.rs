@@ -133,6 +133,10 @@ pub struct DocumentRecord {
     pub timings_recorded: bool,
     #[serde(default)]
     pub memory: MemoryPeaks,
+    /// What sender memory settled on the reading, in a replay run with
+    /// `--sender-memory` ([`intern_engine::sender_memory::SenderMemory::settle`]).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sender_memory: Option<intern_engine::sender_memory::Settled>,
 }
 
 /// Why a document's filename names the parties it does: the class its type

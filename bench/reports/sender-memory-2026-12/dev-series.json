@@ -1,0 +1,2155 @@
+{
+ "schema_version": 1,
+ "suite": "realdocs",
+ "notice": "Development series for sender memory (December 2026): 9 FRTIB board minutes (2024), 12 HUD mortgagee letters (2024-01 to 2024-12) and 14 CFTC staff letters (25-01 to 25-14), in date order. Every host was already used by real sets 1 to 10, and set 11 used only hosts no earlier set used, so none of these documents can be in set 11. Gold written by one reader from the documents' first pages, not second-read: development data only, never a held-out result. fetch.py reads it like any sample.",
+ "documents": [
+  {
+   "id": "dev-hud-2024-01",
+   "file": "hud-2024-01.pdf",
+   "title": "hud-2024-01",
+   "kind": "memo",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_hud"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Mortgagee Letter",
+    "acceptable_types": [
+     "Letter",
+     "FHA Mortgagee Letter",
+     "HUD Mortgagee Letter"
+    ],
+    "document_date": "2024-01-22",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "U.S. Department of Housing and Urban Development"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "HUD"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "Department of Housing and Urban Development"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "Federal Housing Administration"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "FHA"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.hud.gov/sites/dfiles/OCHCO/documents/2024-01hsgml.pdf",
+    "size": 250007,
+    "sha256": "0901fd99ce67eb6956ef19d9d7604f6b65f27b570a36ab24f908cdcdc24e4850",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-frtib-2024Jan",
+   "file": "frtib-2024Jan.pdf",
+   "title": "frtib-2024Jan",
+   "kind": "minutes",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_frtib"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Board Meeting Minutes",
+    "acceptable_types": [
+     "Minutes",
+     "Meeting Minutes",
+     "Board Minutes",
+     "Minutes of the Meeting of the Board Members",
+     "Joint Meeting Minutes"
+    ],
+    "document_date": "2024-01-23",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "Federal Retirement Thrift Investment Board"
+    ],
+    "party_relation": "for",
+    "acceptable_party_sets": [
+     {
+      "parties": [],
+      "relation": "none"
+     },
+     {
+      "parties": [
+       "Federal Retirement Thrift Investment Board"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "FRTIB"
+      ],
+      "relation": "for"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": [
+     {
+      "name": "Michael F. Gerber",
+      "why": "Chair"
+     },
+     {
+      "name": "Ravindra Deo",
+      "why": "Executive Director"
+     }
+    ]
+   },
+   "source": {
+    "url": "https://www.frtib.gov/meeting_minutes/2024/2024Jan.pdf",
+    "size": 112706,
+    "sha256": "dca8dbe9b5c993d06a963df5e517deae395a38226a7b6a932836322b9d9578b7",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-hud-2024-02",
+   "file": "hud-2024-02.pdf",
+   "title": "hud-2024-02",
+   "kind": "memo",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_hud"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Mortgagee Letter",
+    "acceptable_types": [
+     "Letter",
+     "FHA Mortgagee Letter",
+     "HUD Mortgagee Letter"
+    ],
+    "document_date": "2024-02-21",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "U.S. Department of Housing and Urban Development"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "HUD"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "Department of Housing and Urban Development"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "Federal Housing Administration"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "FHA"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.hud.gov/sites/dfiles/OCHCO/documents/2024-02hsgml.pdf",
+    "size": 377424,
+    "sha256": "faddf184eead830bb79db978980e9a81879fb01c11ee14a06342c92a4a4431cd",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-frtib-2024Feb",
+   "file": "frtib-2024Feb.pdf",
+   "title": "frtib-2024Feb",
+   "kind": "minutes",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_frtib"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Board Meeting Minutes",
+    "acceptable_types": [
+     "Minutes",
+     "Meeting Minutes",
+     "Board Minutes",
+     "Minutes of the Meeting of the Board Members",
+     "Joint Meeting Minutes"
+    ],
+    "document_date": "2024-02-27",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "Federal Retirement Thrift Investment Board"
+    ],
+    "party_relation": "for",
+    "acceptable_party_sets": [
+     {
+      "parties": [],
+      "relation": "none"
+     },
+     {
+      "parties": [
+       "Federal Retirement Thrift Investment Board"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "FRTIB"
+      ],
+      "relation": "for"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": [
+     {
+      "name": "Michael F. Gerber",
+      "why": "Chair"
+     },
+     {
+      "name": "Ravindra Deo",
+      "why": "Executive Director"
+     }
+    ]
+   },
+   "source": {
+    "url": "https://www.frtib.gov/meeting_minutes/2024/2024Feb.pdf",
+    "size": 127206,
+    "sha256": "1cd05665d55f97e992a1b8a3a4fa03141f552ffa5f5e2ded96ab6dc465a52b95",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-hud-2024-03",
+   "file": "hud-2024-03.pdf",
+   "title": "hud-2024-03",
+   "kind": "memo",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_hud"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Mortgagee Letter",
+    "acceptable_types": [
+     "Letter",
+     "FHA Mortgagee Letter",
+     "HUD Mortgagee Letter"
+    ],
+    "document_date": "2024-03-11",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "U.S. Department of Housing and Urban Development"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "HUD"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "Department of Housing and Urban Development"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "Federal Housing Administration"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "FHA"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.hud.gov/sites/dfiles/OCHCO/documents/2024-03hsgml.pdf",
+    "size": 149994,
+    "sha256": "7f107e770546bf5d17116c197488752665a7cb55948963817f972be4bf0d19c7",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-hud-2024-04",
+   "file": "hud-2024-04.pdf",
+   "title": "hud-2024-04",
+   "kind": "memo",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_hud"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Mortgagee Letter",
+    "acceptable_types": [
+     "Letter",
+     "FHA Mortgagee Letter",
+     "HUD Mortgagee Letter"
+    ],
+    "document_date": "2024-03-19",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "U.S. Department of Housing and Urban Development"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "HUD"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "Department of Housing and Urban Development"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "Federal Housing Administration"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "FHA"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.hud.gov/sites/dfiles/OCHCO/documents/2024-04hsgml.pdf",
+    "size": 148268,
+    "sha256": "f39eed44afb101c479eea0427f78c117e1de9c5591b911ce06a440487f4ba9cc",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-frtib-2024Mar",
+   "file": "frtib-2024Mar.pdf",
+   "title": "frtib-2024Mar",
+   "kind": "minutes",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_frtib"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Board Meeting Minutes",
+    "acceptable_types": [
+     "Minutes",
+     "Meeting Minutes",
+     "Board Minutes",
+     "Minutes of the Meeting of the Board Members",
+     "Joint Meeting Minutes"
+    ],
+    "document_date": "2024-03-26",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "Federal Retirement Thrift Investment Board"
+    ],
+    "party_relation": "for",
+    "acceptable_party_sets": [
+     {
+      "parties": [],
+      "relation": "none"
+     },
+     {
+      "parties": [
+       "Federal Retirement Thrift Investment Board"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "FRTIB"
+      ],
+      "relation": "for"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": [
+     {
+      "name": "Michael F. Gerber",
+      "why": "Chair"
+     },
+     {
+      "name": "Ravindra Deo",
+      "why": "Executive Director"
+     }
+    ]
+   },
+   "source": {
+    "url": "https://www.frtib.gov/meeting_minutes/2024/2024Mar.pdf",
+    "size": 121852,
+    "sha256": "7321343ab935a0b1e6d4dc87879ceecc12d3dc3e8a27521dc231245e48e3c8bd",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-hud-2024-05",
+   "file": "hud-2024-05.pdf",
+   "title": "hud-2024-05",
+   "kind": "memo",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_hud"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Mortgagee Letter",
+    "acceptable_types": [
+     "Letter",
+     "FHA Mortgagee Letter",
+     "HUD Mortgagee Letter"
+    ],
+    "document_date": "2024-04-17",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "U.S. Department of Housing and Urban Development"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "HUD"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "Department of Housing and Urban Development"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "Federal Housing Administration"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "FHA"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.hud.gov/sites/dfiles/OCHCO/documents/2024-05hsgml.pdf",
+    "size": 167186,
+    "sha256": "ce8fe4f357e4aafa836aa1b8bdb6803b8f49dd216275ab212cf8d47bc9f0659d",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-frtib-2024Apr",
+   "file": "frtib-2024Apr.pdf",
+   "title": "frtib-2024Apr",
+   "kind": "minutes",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_frtib"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Board Meeting Minutes",
+    "acceptable_types": [
+     "Minutes",
+     "Meeting Minutes",
+     "Board Minutes",
+     "Minutes of the Meeting of the Board Members",
+     "Joint Meeting Minutes"
+    ],
+    "document_date": "2024-04-23",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "Federal Retirement Thrift Investment Board"
+    ],
+    "party_relation": "for",
+    "acceptable_party_sets": [
+     {
+      "parties": [],
+      "relation": "none"
+     },
+     {
+      "parties": [
+       "Federal Retirement Thrift Investment Board"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "FRTIB"
+      ],
+      "relation": "for"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": [
+     {
+      "name": "Michael F. Gerber",
+      "why": "Chair"
+     },
+     {
+      "name": "Ravindra Deo",
+      "why": "Executive Director"
+     }
+    ]
+   },
+   "source": {
+    "url": "https://www.frtib.gov/meeting_minutes/2024/2024Apr.pdf",
+    "size": 137608,
+    "sha256": "b48b53550bdf6e9d6a7950de3e322ae33ec14439fc4b45316fdd978232ac572a",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-hud-2024-06",
+   "file": "hud-2024-06.pdf",
+   "title": "hud-2024-06",
+   "kind": "memo",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_hud"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Mortgagee Letter",
+    "acceptable_types": [
+     "Letter",
+     "FHA Mortgagee Letter",
+     "HUD Mortgagee Letter"
+    ],
+    "document_date": "2024-04-26",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "U.S. Department of Housing and Urban Development"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "HUD"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "Department of Housing and Urban Development"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "Federal Housing Administration"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "FHA"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.hud.gov/sites/dfiles/OCHCO/documents/2024-06hsgml.pdf",
+    "size": 217367,
+    "sha256": "a434f1a007eb15248dac63ad2403ef94df943d3aa3753e601919fc1f4346636f",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-hud-2024-07",
+   "file": "hud-2024-07.pdf",
+   "title": "hud-2024-07",
+   "kind": "memo",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_hud"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Mortgagee Letter",
+    "acceptable_types": [
+     "Letter",
+     "FHA Mortgagee Letter",
+     "HUD Mortgagee Letter"
+    ],
+    "document_date": "2024-05-01",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "U.S. Department of Housing and Urban Development"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "HUD"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "Department of Housing and Urban Development"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "Federal Housing Administration"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "FHA"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.hud.gov/sites/dfiles/OCHCO/documents/2024-07hsgml.pdf",
+    "size": 257353,
+    "sha256": "4224a7c3fb4324f1e007667ba01fa5d7221a4a5efe9d2ecc673cf8c9149af71d",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-hud-2024-08",
+   "file": "hud-2024-08.pdf",
+   "title": "hud-2024-08",
+   "kind": "memo",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_hud"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Mortgagee Letter",
+    "acceptable_types": [
+     "Letter",
+     "FHA Mortgagee Letter",
+     "HUD Mortgagee Letter"
+    ],
+    "document_date": "2024-05-03",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "U.S. Department of Housing and Urban Development"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "HUD"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "Department of Housing and Urban Development"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "Federal Housing Administration"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "FHA"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.hud.gov/sites/dfiles/OCHCO/documents/2024-08hsgml.pdf",
+    "size": 142324,
+    "sha256": "a94e224fae2e8539675ae1dc6f9cc293587c910e9165c5ed67ae2e6c86d4dffc",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-hud-2024-09",
+   "file": "hud-2024-09.pdf",
+   "title": "hud-2024-09",
+   "kind": "memo",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_hud"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Mortgagee Letter",
+    "acceptable_types": [
+     "Letter",
+     "FHA Mortgagee Letter",
+     "HUD Mortgagee Letter"
+    ],
+    "document_date": "2024-05-16",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "U.S. Department of Housing and Urban Development"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "HUD"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "Department of Housing and Urban Development"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "Federal Housing Administration"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "FHA"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.hud.gov/sites/dfiles/OCHCO/documents/2024-09hsgml.pdf",
+    "size": 141713,
+    "sha256": "94db12a01790ee86d4f936674d7af8f32f4ff7ada97987900fb3ff144c44e806",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-frtib-2024May",
+   "file": "frtib-2024May.pdf",
+   "title": "frtib-2024May",
+   "kind": "minutes",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_frtib"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Board Meeting Minutes",
+    "acceptable_types": [
+     "Minutes",
+     "Meeting Minutes",
+     "Board Minutes",
+     "Minutes of the Meeting of the Board Members",
+     "Joint Meeting Minutes"
+    ],
+    "document_date": "2024-05-21",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "Federal Retirement Thrift Investment Board"
+    ],
+    "party_relation": "for",
+    "acceptable_party_sets": [
+     {
+      "parties": [],
+      "relation": "none"
+     },
+     {
+      "parties": [
+       "Federal Retirement Thrift Investment Board"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "FRTIB"
+      ],
+      "relation": "for"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": [
+     {
+      "name": "Michael F. Gerber",
+      "why": "Chair"
+     },
+     {
+      "name": "Ravindra Deo",
+      "why": "Executive Director"
+     }
+    ]
+   },
+   "source": {
+    "url": "https://www.frtib.gov/meeting_minutes/2024/2024May.pdf",
+    "size": 161047,
+    "sha256": "f0c49bc3554f749796185d6437e588e7f0f9c049b901384be0229e1f1d72397a",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-hud-2024-10",
+   "file": "hud-2024-10.pdf",
+   "title": "hud-2024-10",
+   "kind": "memo",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_hud"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Mortgagee Letter",
+    "acceptable_types": [
+     "Letter",
+     "FHA Mortgagee Letter",
+     "HUD Mortgagee Letter"
+    ],
+    "document_date": "2024-05-23",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "U.S. Department of Housing and Urban Development"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "HUD"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "Department of Housing and Urban Development"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "Federal Housing Administration"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "FHA"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.hud.gov/sites/dfiles/OCHCO/documents/2024-10hsgml.pdf",
+    "size": 159052,
+    "sha256": "be0f5a4ce99485fd52a75565ce1e81cb2b7b16f34cbff772189a2dab40d2fd6c",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-hud-2024-11",
+   "file": "hud-2024-11.pdf",
+   "title": "hud-2024-11",
+   "kind": "memo",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_hud"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Mortgagee Letter",
+    "acceptable_types": [
+     "Letter",
+     "FHA Mortgagee Letter",
+     "HUD Mortgagee Letter"
+    ],
+    "document_date": "2024-06-04",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "U.S. Department of Housing and Urban Development"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "HUD"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "Department of Housing and Urban Development"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "Federal Housing Administration"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "FHA"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.hud.gov/sites/dfiles/OCHCO/documents/2024-11hsgml.pdf",
+    "size": 29978,
+    "sha256": "614906a0c51a69c19ecb4acc0fad1a51314bed93c0cb0ee6f75995fcd86fd5a0",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-hud-2024-12",
+   "file": "hud-2024-12.pdf",
+   "title": "hud-2024-12",
+   "kind": "memo",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_hud"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Mortgagee Letter",
+    "acceptable_types": [
+     "Letter",
+     "FHA Mortgagee Letter",
+     "HUD Mortgagee Letter"
+    ],
+    "document_date": "2024-06-20",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "U.S. Department of Housing and Urban Development"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "HUD"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "Department of Housing and Urban Development"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "Federal Housing Administration"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "FHA"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.hud.gov/sites/dfiles/OCHCO/documents/2024-12hsgml.pdf",
+    "size": 83167,
+    "sha256": "f727939f5a48b92bfa790db390bc9e1c0b295112f5a622969539a372e6f73efb",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-frtib-2024Aug",
+   "file": "frtib-2024Aug.pdf",
+   "title": "frtib-2024Aug",
+   "kind": "minutes",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_frtib"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Board Meeting Minutes",
+    "acceptable_types": [
+     "Minutes",
+     "Meeting Minutes",
+     "Board Minutes",
+     "Minutes of the Meeting of the Board Members",
+     "Joint Meeting Minutes"
+    ],
+    "document_date": "2024-08-27",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "Federal Retirement Thrift Investment Board"
+    ],
+    "party_relation": "for",
+    "acceptable_party_sets": [
+     {
+      "parties": [],
+      "relation": "none"
+     },
+     {
+      "parties": [
+       "Federal Retirement Thrift Investment Board"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "FRTIB"
+      ],
+      "relation": "for"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": [
+     {
+      "name": "Michael F. Gerber",
+      "why": "Chair"
+     },
+     {
+      "name": "Ravindra Deo",
+      "why": "Executive Director"
+     }
+    ]
+   },
+   "source": {
+    "url": "https://www.frtib.gov/meeting_minutes/2024/2024Aug.pdf",
+    "size": 275137,
+    "sha256": "211d97b61b9d2d8177f87a3ccf56781333419b61f5759ad65ed39d92ce49a429",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-frtib-2024Oct",
+   "file": "frtib-2024Oct.pdf",
+   "title": "frtib-2024Oct",
+   "kind": "minutes",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_frtib"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Board Meeting Minutes",
+    "acceptable_types": [
+     "Minutes",
+     "Meeting Minutes",
+     "Board Minutes",
+     "Minutes of the Meeting of the Board Members",
+     "Joint Meeting Minutes"
+    ],
+    "document_date": "2024-10-22",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "Federal Retirement Thrift Investment Board"
+    ],
+    "party_relation": "for",
+    "acceptable_party_sets": [
+     {
+      "parties": [],
+      "relation": "none"
+     },
+     {
+      "parties": [
+       "Federal Retirement Thrift Investment Board"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "FRTIB"
+      ],
+      "relation": "for"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": [
+     {
+      "name": "Michael F. Gerber",
+      "why": "Chair"
+     },
+     {
+      "name": "Ravindra Deo",
+      "why": "Executive Director"
+     }
+    ]
+   },
+   "source": {
+    "url": "https://www.frtib.gov/meeting_minutes/2024/2024Oct.pdf",
+    "size": 177429,
+    "sha256": "5989bce44030819efbb1ff504d37ba3af6de813eb3a08cf6fe77b44450c39d21",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-frtib-2024Nov",
+   "file": "frtib-2024Nov.pdf",
+   "title": "frtib-2024Nov",
+   "kind": "minutes",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_frtib"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Board Meeting Minutes",
+    "acceptable_types": [
+     "Minutes",
+     "Meeting Minutes",
+     "Board Minutes",
+     "Minutes of the Meeting of the Board Members",
+     "Joint Meeting Minutes"
+    ],
+    "document_date": "2024-11-21",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "Federal Retirement Thrift Investment Board"
+    ],
+    "party_relation": "for",
+    "acceptable_party_sets": [
+     {
+      "parties": [],
+      "relation": "none"
+     },
+     {
+      "parties": [
+       "Federal Retirement Thrift Investment Board"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "FRTIB"
+      ],
+      "relation": "for"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": [
+     {
+      "name": "Michael F. Gerber",
+      "why": "Chair"
+     },
+     {
+      "name": "Ravindra Deo",
+      "why": "Executive Director"
+     }
+    ]
+   },
+   "source": {
+    "url": "https://www.frtib.gov/meeting_minutes/2024/2024Nov.pdf",
+    "size": 138239,
+    "sha256": "ccd317bcec898d8e2220336bfe014e549b75ddc839468b8d4ec9fe36b172eb70",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-frtib-2024Dec",
+   "file": "frtib-2024Dec.pdf",
+   "title": "frtib-2024Dec",
+   "kind": "minutes",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_frtib"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Board Meeting Minutes",
+    "acceptable_types": [
+     "Minutes",
+     "Meeting Minutes",
+     "Board Minutes",
+     "Minutes of the Meeting of the Board Members",
+     "Joint Meeting Minutes"
+    ],
+    "document_date": "2024-12-19",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "Federal Retirement Thrift Investment Board"
+    ],
+    "party_relation": "for",
+    "acceptable_party_sets": [
+     {
+      "parties": [],
+      "relation": "none"
+     },
+     {
+      "parties": [
+       "Federal Retirement Thrift Investment Board"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "FRTIB"
+      ],
+      "relation": "for"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": [
+     {
+      "name": "Michael F. Gerber",
+      "why": "Chair"
+     },
+     {
+      "name": "Ravindra Deo",
+      "why": "Executive Director"
+     }
+    ]
+   },
+   "source": {
+    "url": "https://www.frtib.gov/meeting_minutes/2024/2024Dec.pdf",
+    "size": 184961,
+    "sha256": "03fce58682f17df3bb310be1325806e3f616a5baa9f187423add4985985974c4",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-cftc-25-01",
+   "file": "cftc-25-01.pdf",
+   "title": "cftc-25-01",
+   "kind": "letter",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_cftc"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Staff Advisory",
+    "acceptable_types": [
+     "Letter",
+     "CFTC Letter",
+     "Staff Letter",
+     "CFTC Staff Letter",
+     "Advisory",
+     "Staff Advisory",
+     "No-Action Letter",
+     "Interpretative Letter",
+     "Staff Interpretation"
+    ],
+    "document_date": "2025-01-06",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "Commodity Futures Trading Commission"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "CFTC"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "U.S. Commodity Futures Trading Commission"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.cftc.gov/csl/25-01/download",
+    "size": 107156,
+    "sha256": "e0b0469ac36673e9e41b77cfc61579c633ea372bad0a3a0ef137ee7df624ec56",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-cftc-25-02",
+   "file": "cftc-25-02.pdf",
+   "title": "cftc-25-02",
+   "kind": "letter",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_cftc"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "No-Action Letter",
+    "acceptable_types": [
+     "Letter",
+     "CFTC Letter",
+     "Staff Letter",
+     "CFTC Staff Letter",
+     "Advisory",
+     "Staff Advisory",
+     "No-Action Letter",
+     "Interpretative Letter",
+     "Staff Interpretation"
+    ],
+    "document_date": "2025-01-31",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "Commodity Futures Trading Commission"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "CFTC"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "U.S. Commodity Futures Trading Commission"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.cftc.gov/csl/25-02/download",
+    "size": 146179,
+    "sha256": "5ebc0ef6841489e9aa77e138a06df8afde829ac71b42e7492ee45ec0c0ffd70e",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-cftc-25-03",
+   "file": "cftc-25-03.pdf",
+   "title": "cftc-25-03",
+   "kind": "letter",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_cftc"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "No-Action Letter",
+    "acceptable_types": [
+     "Letter",
+     "CFTC Letter",
+     "Staff Letter",
+     "CFTC Staff Letter",
+     "Advisory",
+     "Staff Advisory",
+     "No-Action Letter",
+     "Interpretative Letter",
+     "Staff Interpretation"
+    ],
+    "document_date": "2025-02-03",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "Commodity Futures Trading Commission"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "CFTC"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "U.S. Commodity Futures Trading Commission"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.cftc.gov/csl/25-03/download",
+    "size": 191116,
+    "sha256": "1ca7645f6f0ae2a366d0770235b8d02c177a157224a1ed179ec70b26b8fce238",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-cftc-25-04",
+   "file": "cftc-25-04.pdf",
+   "title": "cftc-25-04",
+   "kind": "letter",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_cftc"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "No-Action Letter",
+    "acceptable_types": [
+     "Letter",
+     "CFTC Letter",
+     "Staff Letter",
+     "CFTC Staff Letter",
+     "Advisory",
+     "Staff Advisory",
+     "No-Action Letter",
+     "Interpretative Letter",
+     "Staff Interpretation"
+    ],
+    "document_date": "2025-03-10",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "Commodity Futures Trading Commission"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "CFTC"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "U.S. Commodity Futures Trading Commission"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.cftc.gov/csl/25-04/download",
+    "size": 154917,
+    "sha256": "fdf481707117e703821f204d79c80898ac8a56de42a5afa15c72df8bae2f1615",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-cftc-25-05",
+   "file": "cftc-25-05.pdf",
+   "title": "cftc-25-05",
+   "kind": "letter",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_cftc"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Staff Letter",
+    "acceptable_types": [
+     "Letter",
+     "CFTC Letter",
+     "Staff Letter",
+     "CFTC Staff Letter",
+     "Advisory",
+     "Staff Advisory",
+     "No-Action Letter",
+     "Interpretative Letter",
+     "Staff Interpretation"
+    ],
+    "document_date": "2025-03-13",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "Commodity Futures Trading Commission"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "CFTC"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "U.S. Commodity Futures Trading Commission"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.cftc.gov/csl/25-05/download",
+    "size": 137424,
+    "sha256": "720a08b0313bedd7446f4fbf943cc12f421304d950e2f2006c4bb66cf0307191",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-cftc-25-06",
+   "file": "cftc-25-06.pdf",
+   "title": "cftc-25-06",
+   "kind": "letter",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_cftc"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Interpretative Letter",
+    "acceptable_types": [
+     "Letter",
+     "CFTC Letter",
+     "Staff Letter",
+     "CFTC Staff Letter",
+     "Advisory",
+     "Staff Advisory",
+     "No-Action Letter",
+     "Interpretative Letter",
+     "Staff Interpretation"
+    ],
+    "document_date": "2025-03-20",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "Commodity Futures Trading Commission"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "CFTC"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "U.S. Commodity Futures Trading Commission"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.cftc.gov/csl/25-06/download",
+    "size": 180338,
+    "sha256": "fe0acb9e1c7b2020a72cafb86b81dd6e13f3cd2b47710d12d187bf311c019e2b",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-cftc-25-07",
+   "file": "cftc-25-07.pdf",
+   "title": "cftc-25-07",
+   "kind": "letter",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_cftc"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Staff Advisory",
+    "acceptable_types": [
+     "Letter",
+     "CFTC Letter",
+     "Staff Letter",
+     "CFTC Staff Letter",
+     "Advisory",
+     "Staff Advisory",
+     "No-Action Letter",
+     "Interpretative Letter",
+     "Staff Interpretation"
+    ],
+    "document_date": "2025-03-27",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "Commodity Futures Trading Commission"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "CFTC"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "U.S. Commodity Futures Trading Commission"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.cftc.gov/csl/25-07/download",
+    "size": 138136,
+    "sha256": "21590ec4ed3ddb639e9b2c24ff91747da4a2dac6a0bcd6c1339e66c2a05334bb",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-cftc-25-08",
+   "file": "cftc-25-08.pdf",
+   "title": "cftc-25-08",
+   "kind": "letter",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_cftc"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Staff Advisory",
+    "acceptable_types": [
+     "Letter",
+     "CFTC Letter",
+     "Staff Letter",
+     "CFTC Staff Letter",
+     "Advisory",
+     "Staff Advisory",
+     "No-Action Letter",
+     "Interpretative Letter",
+     "Staff Interpretation"
+    ],
+    "document_date": "2025-03-28",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "Commodity Futures Trading Commission"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "CFTC"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "U.S. Commodity Futures Trading Commission"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.cftc.gov/csl/25-08/download",
+    "size": 130987,
+    "sha256": "814f5176ae197a9762337bd28394fe02a480ca6c80f5c5476e2a900e30cc1498",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-cftc-25-09",
+   "file": "cftc-25-09.pdf",
+   "title": "cftc-25-09",
+   "kind": "letter",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_cftc"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "No-Action Letter",
+    "acceptable_types": [
+     "Letter",
+     "CFTC Letter",
+     "Staff Letter",
+     "CFTC Staff Letter",
+     "Advisory",
+     "Staff Advisory",
+     "No-Action Letter",
+     "Interpretative Letter",
+     "Staff Interpretation"
+    ],
+    "document_date": "2025-04-04",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "Commodity Futures Trading Commission"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "CFTC"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "U.S. Commodity Futures Trading Commission"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.cftc.gov/csl/25-09/download",
+    "size": 262895,
+    "sha256": "06f8aa51786c03bc1fe6b7a29da7207d02e131fa9074777bcb35d6f0023059d2",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-cftc-25-10",
+   "file": "cftc-25-10.pdf",
+   "title": "cftc-25-10",
+   "kind": "letter",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_cftc"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Interpretative Letter",
+    "acceptable_types": [
+     "Letter",
+     "CFTC Letter",
+     "Staff Letter",
+     "CFTC Staff Letter",
+     "Advisory",
+     "Staff Advisory",
+     "No-Action Letter",
+     "Interpretative Letter",
+     "Staff Interpretation"
+    ],
+    "document_date": "2025-04-09",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "Commodity Futures Trading Commission"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "CFTC"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "U.S. Commodity Futures Trading Commission"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.cftc.gov/csl/25-10/download",
+    "size": 242362,
+    "sha256": "ab50571a6afe0615d7c5d5fd484bbb811ef2e586801ff5820d743ef83418a376",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-cftc-25-11",
+   "file": "cftc-25-11.pdf",
+   "title": "cftc-25-11",
+   "kind": "letter",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_cftc"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Interpretative Letter",
+    "acceptable_types": [
+     "Letter",
+     "CFTC Letter",
+     "Staff Letter",
+     "CFTC Staff Letter",
+     "Advisory",
+     "Staff Advisory",
+     "No-Action Letter",
+     "Interpretative Letter",
+     "Staff Interpretation"
+    ],
+    "document_date": "2025-04-14",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "Commodity Futures Trading Commission"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "CFTC"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "U.S. Commodity Futures Trading Commission"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.cftc.gov/csl/25-11/download",
+    "size": 351836,
+    "sha256": "5b4a4453554d0743bc504ee8134bb43cbb8b157469cfaa867967bb6dff6566f9",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-cftc-25-12",
+   "file": "cftc-25-12.pdf",
+   "title": "cftc-25-12",
+   "kind": "letter",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_cftc"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "No-Action Letter",
+    "acceptable_types": [
+     "Letter",
+     "CFTC Letter",
+     "Staff Letter",
+     "CFTC Staff Letter",
+     "Advisory",
+     "Staff Advisory",
+     "No-Action Letter",
+     "Interpretative Letter",
+     "Staff Interpretation"
+    ],
+    "document_date": "2025-04-15",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "Commodity Futures Trading Commission"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "CFTC"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "U.S. Commodity Futures Trading Commission"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.cftc.gov/csl/25-12/download",
+    "size": 298524,
+    "sha256": "39a087f94c0ac5d2b9efe94f4c874079e05d1c3e138f0c03e66605d946530927",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-cftc-25-13",
+   "file": "cftc-25-13.pdf",
+   "title": "cftc-25-13",
+   "kind": "letter",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_cftc"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Staff Advisory",
+    "acceptable_types": [
+     "Letter",
+     "CFTC Letter",
+     "Staff Letter",
+     "CFTC Staff Letter",
+     "Advisory",
+     "Staff Advisory",
+     "No-Action Letter",
+     "Interpretative Letter",
+     "Staff Interpretation"
+    ],
+    "document_date": "2025-04-17",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "Commodity Futures Trading Commission"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "CFTC"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "U.S. Commodity Futures Trading Commission"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.cftc.gov/csl/25-13/download",
+    "size": 188676,
+    "sha256": "f54109ff07dd1aa10aa33aea007ed35a743caf342b27c883219595862acba7d0",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  },
+  {
+   "id": "dev-cftc-25-14",
+   "file": "cftc-25-14.pdf",
+   "title": "cftc-25-14",
+   "kind": "letter",
+   "format": "pdf",
+   "text_layer": "native",
+   "pages": 0,
+   "categories": [
+    "series_cftc"
+   ],
+   "notes": "dev series (sender memory)",
+   "gold": {
+    "document_type": "Interpretative Letter",
+    "acceptable_types": [
+     "Letter",
+     "CFTC Letter",
+     "Staff Letter",
+     "CFTC Staff Letter",
+     "Advisory",
+     "Staff Advisory",
+     "No-Action Letter",
+     "Interpretative Letter",
+     "Staff Interpretation"
+    ],
+    "document_date": "2025-05-21",
+    "acceptable_dates": [],
+    "date_role": "issuance",
+    "forbidden_dates": [],
+    "parties": [
+     "Commodity Futures Trading Commission"
+    ],
+    "party_relation": "from",
+    "acceptable_party_sets": [
+     {
+      "parties": [
+       "CFTC"
+      ],
+      "relation": "from"
+     },
+     {
+      "parties": [
+       "U.S. Commodity Futures Trading Commission"
+      ],
+      "relation": "from"
+     }
+    ],
+    "party_roles": [],
+    "forbidden_parties": []
+   },
+   "source": {
+    "url": "https://www.cftc.gov/csl/25-14/download",
+    "size": 286904,
+    "sha256": "d3c03bd86e5c92dd553ce09892ee12192e80a8f83454de25531c9ce7a1f6219a",
+    "license": "US government work (public domain, 17 U.S.C. 105)"
+   }
+  }
+ ]
+}

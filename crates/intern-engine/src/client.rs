@@ -780,6 +780,48 @@ pub(crate) fn token_confidence(tokens: &[TokenLogprob]) -> Option<TokenConfidenc
     })
 }
 
+/// The least probability among the tokens of the reply's date value alone,
+/// read from a laboratory token trace ([`TokenTraceEntry`]): the date half
+/// of [`token_confidence`], with the party names left out. Sender memory
+/// ([`crate::sender_memory`]) reads it where a remembered sender has
+/// settled the names, so that only the date is left for the model's own
+/// doubt to speak to. `None` when the reply has no date key or no token
+/// overlaps its value.
+///
+/// It is read from a trace, never from the app's own reply, so it changes
+/// nothing [`REPLY_READING_VERSION`] pins: a build that reads it from a
+/// live reply must add it to [`TokenConfidence`] and bump that version.
+pub fn date_token_min(trace: &[TokenTraceEntry]) -> Option<f32> {
+    let mut text = Vec::new();
+    let mut ranges = Vec::with_capacity(trace.len());
+    for entry in trace {
+        let start = text.len();
+        text.extend_from_slice(entry.token.as_bytes());
+        ranges.push((start, text.len()));
+    }
+    let mut spans = Vec::new();
+    let key = &b"\"document_date\":"[..];
+    if let Some(at) = find(&text, key) {
+        value_spans(&text, at + key.len(), &mut spans);
+    }
+    let date = &b"\"date\":"[..];
+    if let Some(at) = find(&text, date).map(|at| at + date.len()) {
+        if text.get(at) == Some(&b'[') {
+            fact_span(&text, at, &mut spans);
+        } else {
+            value_spans(&text, at, &mut spans);
+        }
+    }
+    let mut least: Option<f32> = None;
+    for (entry, (start, end)) in trace.iter().zip(ranges) {
+        if spans.iter().any(|&(a, b)| start < b && a < end) {
+            let probability = entry.p.clamp(0.0, 1.0);
+            least = Some(least.map_or(probability, |least| least.min(probability)));
+        }
+    }
+    least
+}
+
 fn find(haystack: &[u8], needle: &[u8]) -> Option<usize> {
     haystack
         .windows(needle.len())
@@ -2220,6 +2262,38 @@ mod tests {
     /// A trace keeps every token the server reported, forced ones included,
     /// with the alternatives it listed; a token the grammar forced over the
     /// model's choice is the one whose own text is not the first listed.
+    #[test]
+    fn the_date_token_minimum_reads_the_date_alone() {
+        let trace = |tokens: &[(&str, f32)]| {
+            tokens
+                .iter()
+                .map(|(token, p)| TokenTraceEntry {
+                    token: (*token).to_owned(),
+                    p: *p,
+                    top: Vec::new(),
+                })
+                .collect::<Vec<_>>()
+        };
+        let compact = trace(&[
+            ("{\"type\":[\"", 0.01),
+            ("Letter", 0.2),
+            ("\",\"p1.b1\"],\"date\":[\"", 0.01),
+            ("2025", 0.95),
+            ("-06-20", 0.8),
+            ("\",\"issuance\",\"p1.b2\"],\"parties\":[[\"", 0.02),
+            ("Acme", 0.3),
+            ("\",\"issuer\",\"p1.b1\"]]}", 0.4),
+        ]);
+        assert_eq!(date_token_min(&compact), Some(0.8));
+        let plain = trace(&[
+            ("{\"document_date\":\"", 0.1),
+            ("2025-01-02", 0.6),
+            ("\"}", 0.1),
+        ]);
+        assert_eq!(date_token_min(&plain), Some(0.6));
+        assert_eq!(date_token_min(&trace(&[("{\"type\":null}", 0.9)])), None);
+    }
+
     #[test]
     fn a_token_trace_keeps_every_token_and_its_alternatives() {
         let completion: ChatCompletion = serde_json::from_str(
