@@ -2,7 +2,7 @@
 
 Written on 2026-12-07, before any model has read a document of
 `scripts/realdocs-eval/sample-heldout10.json` (SHA-256
-`5a5274f72de30847033e07527f6b1242f70e502b2e057dadece1fdb217cf9783`), and
+`3d2826d51e6db02562737e5bf91c88256d833571cb8c5c68d65f410aa21f3943`), and
 committed with it, so the commit's time is the time this was fixed.
 
 ## Why this set is larger
