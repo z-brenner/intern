@@ -30,7 +30,10 @@ blind and adjudicated (its seven www.ed.gov documents refuse this script and are
 sample-heldout9.json, the tenth, 50 letters, notices, contracts, orders, minutes, memoranda,
 invoices, purchase orders, forms, statements, reports and an e-mail from 48 hosts in six countries,
 none used by an earlier sample, with gold second-read blind and adjudicated, sealed for one
-candidate. A live
+candidate; or sample-heldout10.json, the eleventh, 269 letters, orders, notices, contracts, minutes,
+invoices, memoranda, statements, reports and other documents from 133 hosts, ten of them series of
+12 or 13 documents from one sender in one layout, with gold second-read blind and adjudicated,
+sealed until a run is preregistered. A live
 run then records and scores it like any corpus, with InternBench's own filename score:
 
     CORPUS=OUT_DIR/corpus GOLD=OUT_DIR/gold.json MANIFEST= MODEL=... LLAMA_SERVER=... \\
@@ -47,6 +50,8 @@ import hashlib
 import json
 import os
 import sys
+import time
+import urllib.parse
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -90,10 +95,21 @@ def main():
         sys.exit("not fetched (save each by hand into the corpus and run again):\n  " + "\n  ".join(failed))
 
 
+# www.sec.gov answers 403 unless the User-Agent carries a contact address (its fair-access rule).
+HOST_USER_AGENTS = {"www.sec.gov": "Intern-eval research admin@example.org"}
+
+
 def get(url):
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(request, timeout=120) as response:
-        return response.read()
+    host = urllib.parse.urlsplit(url).hostname or ""
+    request = urllib.request.Request(url, headers={"User-Agent": HOST_USER_AGENTS.get(host, USER_AGENT)})
+    for attempt in range(3):  # a few hosts refuse or time out on some requests and not on others
+        try:
+            with urllib.request.urlopen(request, timeout=120) as response:
+                return response.read()
+        except Exception:  # noqa: BLE001 - retried, then raised
+            if attempt == 2:
+                raise
+            time.sleep(5 * (attempt + 1))
 
 
 def matches(data, source):

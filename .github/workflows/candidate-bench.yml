@@ -34,7 +34,7 @@ on:
           real4 (sample-heldout3.json), real5 (sample-heldout4.json),
           real6 (sample-heldout5.json), real7 (sample-heldout6.json),
           real8 (sample-heldout7.json), real9 (sample-heldout8.json),
-          real10 (sample-heldout9.json)
+          real10 (sample-heldout9.json), real11 (sample-heldout10.json)
         required: false
         default: internbench
         type: string
@@ -112,6 +112,7 @@ jobs:
               "real8": "sample-heldout7.json",
               "real9": "sample-heldout8.json",
               "real10": "sample-heldout9.json",
+              "real11": "sample-heldout10.json",
           }
           problems = []
           try:
