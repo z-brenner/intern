@@ -109,6 +109,9 @@ jobs:
               "real6": "sample-heldout5.json",
               "real7": "sample-heldout6.json",
               "real8": "sample-heldout7.json",
+              "real11p1": "sample-heldout10-part1.json",
+              "real11p2": "sample-heldout10-part2.json",
+              "real11p3": "sample-heldout10-part3.json",
           }
           problems = []
           try:
