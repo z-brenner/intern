@@ -597,8 +597,25 @@ fn relation_from_supported_roles(
     // The party a provider's document is about: "for" it, unless the
     // reply's own reading speaks against that ([`for_unassigned`],
     // `first_of_alike`).
+    //
+    // With party identity checks on ([`crate::party_identity`]), the
+    // counterpart is doubtful whatever the reply said of it: it is named
+    // by elimination, as the one party nothing in the document gives a
+    // role, beside a provider the document does. Nothing says it is the
+    // party the document is about rather than a field on it - the bank a
+    // city's check register draws on, the account a statement is kept
+    // under - and on real sets 1 to 11 the names it gave were as often
+    // minor or really wrong as right.
     let counterpart_for = |party: &CastMember| {
-        first_of_alike(for_unassigned(party, "the provider's counterpart"), party)
+        let relation = first_of_alike(for_unassigned(party, "the provider's counterpart"), party);
+        if crate::party_identity::enabled() && !relation.doubtful {
+            return Relation {
+                basis: format!("{}, by elimination", relation.basis),
+                doubtful: true,
+                ..relation
+            };
+        }
+        relation
     };
     let unresolved = || Relation {
         relation: PartyRelation::None,
@@ -730,7 +747,22 @@ fn relation_from_supported_roles(
             if let Some(issuer) = head
                 && !sent_the_order(issuer)
             {
-                return one(PartyRelation::From, issuer, "the issuer's cues");
+                // With party identity checks on ([`crate::party_identity`]),
+                // a party at the head that the reply called the receiving
+                // side - the customer, the client - and that nothing in the
+                // document gives a role, is named from the layout alone
+                // against the reply's reading: the customer's contact
+                // printed at the top of an invoice is no issuer. The name
+                // stands and waits for a person.
+                let against_the_reply = crate::party_identity::enabled()
+                    && issuer.supported_role().is_none()
+                    && issuer
+                        .proposed_role
+                        .is_some_and(|role| RECEIVING.contains(&role));
+                return Relation {
+                    doubtful: against_the_reply,
+                    ..one(PartyRelation::From, issuer, "the issuer's cues")
+                };
             }
             // A vendor set aside at the head leaves the second row no
             // issuer to name either. The party the document marks as
@@ -3120,5 +3152,72 @@ mod tests {
         assert_eq!(identifier_word(Some("Policy Number")), "policy");
         assert_eq!(identifier_word(Some("Loan No.")), "loan");
         assert_eq!(identifier_word(None), "no.");
+    }
+
+    /// With party identity checks on, a party named by elimination - the
+    /// provider's counterpart - or from the head of an invoice against the
+    /// reply's reading waits for a person. Off, both are named as before.
+    #[test]
+    fn party_identity_doubts_names_by_elimination_and_against_the_reply() {
+        let cues = RelationCues::default();
+        let issuer = CastMember {
+            name: "City of Larkspur".into(),
+            role: Some(PartyRole::Issuer),
+            role_supported: true,
+            proposed_role: Some(PartyRole::Issuer),
+        };
+        let bank = CastMember {
+            name: "Harbor State Bank".into(),
+            role: None,
+            role_supported: false,
+            proposed_role: Some(PartyRole::Recipient),
+        };
+        let register = || {
+            relation_from_roles(
+                DocumentClass::Record,
+                Some("Check Register Report"),
+                &[issuer.clone(), bank.clone()],
+                cues,
+            )
+        };
+        let before = register();
+        assert_eq!(before.parties, vec!["Harbor State Bank"]);
+        assert!(!before.doubtful, "{}", before.basis);
+        let on = crate::party_identity::OnForThisThread::new();
+        let after = register();
+        assert_eq!(after.parties, vec!["Harbor State Bank"]);
+        assert!(after.doubtful, "{}", after.basis);
+        assert!(after.basis.ends_with("by elimination"), "{}", after.basis);
+        drop(on);
+
+        let contact = CastMember {
+            name: "Priya Ramanathan".into(),
+            role: None,
+            role_supported: false,
+            proposed_role: Some(PartyRole::Client),
+        };
+        let vendor = CastMember {
+            name: "Coldwater Analytics".into(),
+            role: None,
+            role_supported: false,
+            proposed_role: None,
+        };
+        let head = RelationCues {
+            issuer: Some(0),
+            ..RelationCues::default()
+        };
+        let invoice = || {
+            relation_from_supported_roles(
+                DocumentClass::Issued,
+                Some("Invoice"),
+                &[contact.clone(), vendor.clone()],
+                head,
+            )
+        };
+        assert!(!invoice().doubtful);
+        let _on = crate::party_identity::OnForThisThread::new();
+        let doubted = invoice();
+        assert_eq!(doubted.parties, vec!["Priya Ramanathan"]);
+        assert!(doubted.doubtful, "{}", doubted.basis);
     }
 }

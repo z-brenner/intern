@@ -49,7 +49,7 @@ const USAGE: &str = "usage:
                    [--pipeline evidence|digest] [--id-style stable|ordinal]
                    [--retrieval-tier auto|whole|small|normal|dense] [--context-tokens N]
                    [--prompt-profile bonsai_2] [--min-token-confidence X]
-                   [--review-level strict|balanced]
+                   [--review-level strict|balanced] [--party-identity]
   intern-bench compare --before A.json --after B.json [--markdown DIFF.md] [--output DIFF.json]
   intern-bench report --input REPORT.json --markdown OUT.md
   intern-bench merge-recordings --base A.json --add B.json --output C.json
@@ -61,7 +61,13 @@ const USAGE: &str = "usage:
                    [--output SWEEP.json] [--markdown SWEEP.md] [--dump DIR]";
 
 /// Arguments that take no value.
-const FLAGS: &[&str] = &["allow-stale", "no-warmup", "extract-only", "sweep"];
+const FLAGS: &[&str] = &[
+    "allow-stale",
+    "no-warmup",
+    "extract-only",
+    "sweep",
+    "party-identity",
+];
 
 const RUN_KEYS: &[&str] = &[
     "corpus",
@@ -94,6 +100,7 @@ const RUN_KEYS: &[&str] = &[
     "review-level",
     "bench-profile",
     "wire-output",
+    "party-identity",
 ];
 
 fn main() {
@@ -112,7 +119,12 @@ fn dispatch(arguments: &[String]) -> Result<i32, String> {
         return Err(USAGE.to_owned());
     };
     match command.as_str() {
-        "run" => run(run_options(&parse(rest, RUN_KEYS)?)?),
+        "run" => {
+            let values = parse(rest, RUN_KEYS)?;
+            // Off by default: party identity checks wait for a held-out test.
+            intern_engine::party_identity::set_enabled(values.contains_key("party-identity"));
+            run(run_options(&values)?)
+        }
         "compare" => {
             let values = parse(rest, &["before", "after", "markdown", "output"])?;
             compare_reports(
