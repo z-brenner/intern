@@ -336,7 +336,8 @@ Inputs:
   (`sample-heldout3.json`), `real5` (`sample-heldout4.json`), `real6`
   (`sample-heldout5.json`), `real7` (`sample-heldout6.json`), `real8`
   (`sample-heldout7.json`), `real9` (`sample-heldout8.json`), `real10`
-  (`sample-heldout9.json`) and `real11` (`sample-heldout10.json`), the real
+  (`sample-heldout9.json`), `real11` (`sample-heldout10.json`) and `real12`
+  (`sample-heldout11.json`), the real
   documents fetched by
   `scripts/realdocs-eval/fetch.py` from their public sources; a source that
   is down costs its document, not the run.
