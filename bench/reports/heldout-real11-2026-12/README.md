@@ -119,6 +119,29 @@ earlier confirmations it recalled:
   Every filed name that is not exactly right was then read by hand against
   the gold notes.
 
+### Reproducing the verdict
+
+Run from the repository root with `intern-bench` built at `2147bab9`
+(`$B` below). Scratch files go in `r11/`.
+
+```sh
+mkdir -p r11/empty && unzip -o bench/reports/heldout-real11-2026-12/recording-9b-tokentrace.zip -d r11
+# merged.json is the recording. gold267.json is the sample's gold as fetch.py writes it
+# (every key but "source"), less the two documents the runners could not fetch.
+python3 -I -c "import json;s=json.load(open('scripts/realdocs-eval/sample-heldout10.json'));json.dump({'schema_version':1,'suite':'realdocs','notice':s['notice'],'documents':[{k:v for k,v in d.items() if k!='source'} for d in s['documents'] if d['id'] not in ('real11-memo-05','real11-notice-37')]},open('gold267.json','w'))"
+$B run --corpus r11/empty --gold gold267.json --replay r11/merged.json --allow-stale \
+  --review-level strict --min-token-confidence 0.7 --output base.json --markdown r11/base.md
+$B run --corpus r11/empty --gold gold267.json --replay r11/merged.json --allow-stale \
+  --review-level strict --min-token-confidence 0.7 --sender-memory --output cand.json --markdown r11/cand.md
+python3 bench/reports/heldout-real11-2026-12/judge.py
+```
+
+`judge.py` reads `gold267.json`, `base.json` and `cand.json` from the
+working directory. Gold is built from the sample, not from a fresh
+`fetch.py` run, because sources keep drifting: a fetch today also loses
+`real11-statement-01` and `real11-minutes-08`, and its `gold.json` lists
+only documents it fetched. Replay needs no documents.
+
 ## After this run
 
 Set 11 is no longer blind. The prereg's rules apply: no later brief
