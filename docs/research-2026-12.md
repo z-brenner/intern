@@ -338,7 +338,7 @@ Risks:
 | Model | What it is | Verdict |
 |---|---|---|
 | Cloudflare/clairic-flash (2026-11-18) | Apache-2.0, Qwen3.5 9B fine-tuned to fill typed fields, with per-field confidence and a null probability | Same base and size as the 9B, so a near drop-in screen. The research pass reports that the GGUF drops the typed head (llama.cpp PR 33729 open), so only its text output would be tested. Worth one `candidate-bench` run |
-| internlm/Intern-Decision-4B, jaredpalmer/kev-4b | Apache-2.0 "decision" models on Qwen3.5 4B that score a fixed set of choices with calibrated probabilities | A candidate second reader for one question ("which of these parties issued it?"), not a namer. The research pass reports that llama.cpp merged a decision endpoint on 2026-10-02 (PR 29818); whether b11946 has it is unverified |
+| internlm/Intern-Decision-4B, jaredpalmer/kev-4b | Apache-2.0 "decision" models on Qwen3.5 4B that score a fixed set of choices with calibrated probabilities | A candidate second reader for one question ("which of these parties issued it?"), not a namer. The research pass reports that llama.cpp merged a decision endpoint on 2026-10-02 (PR 29818). Since checked: b11946 has it (`/v1/systemone`), and the 9B can be read the same way; see [`decision-models-2026-12.md`](decision-models-2026-12.md) |
 | microsoft/Aion-1.0-Instruct-2.3B (MIT, 2026-12-03) | Small instruct model | Not in mainline llama.cpp (reported). Smaller than the quick tier. Skip |
 | nvidia/Nemotron-3.5-Bolt-E2B | Sibling of the rejected E4B | Skip |
 | tencent/WePocketModel1.0-4B | Apache-2.0, qwen3_5 architecture | No instruction-following scores published (reported). Low priority |
