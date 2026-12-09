@@ -155,16 +155,22 @@ pub fn run(options: RunOptions) -> Result<i32, String> {
                     options.corpus.display()
                 );
             }
+            // One memory for the whole run, filled in the gold's order.
+            let mut memory = options
+                .engine
+                .sender_memory
+                .then(intern_engine::sender_memory::SenderMemory::default);
             let records = documents
                 .iter()
                 .map(|document| {
-                    replay::replay_document(
+                    replay::replay_document_with(
                         document,
                         &recorded,
                         manifest.as_ref().map(|(manifest, _)| manifest),
                         &options.corpus,
                         allow_stale,
                         &options.engine,
+                        memory.as_mut(),
                     )
                 })
                 .collect::<Vec<_>>();

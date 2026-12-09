@@ -70,6 +70,13 @@ pub struct EngineSettings {
     /// every level, so, like the threshold above, it is scoring alone: it
     /// is not in a recording's header and stales nothing.
     pub review_level: ReviewLevel,
+    /// Sender memory ([`intern_engine::sender_memory`]), for a replay alone:
+    /// the documents are replayed in the gold's order, each reading is
+    /// settled against what was confirmed before it, and every document
+    /// left in review is then confirmed under its gold name, as a person
+    /// reviewing it would. Scoring alone, like the level: it is not in a
+    /// recording's header and stales nothing.
+    pub sender_memory: bool,
 }
 
 impl Default for EngineSettings {
@@ -81,6 +88,7 @@ impl Default for EngineSettings {
             profile: None,
             min_token_confidence: None,
             review_level: ReviewLevel::Strict,
+            sender_memory: false,
         }
     }
 }
@@ -139,6 +147,7 @@ impl EngineSettings {
             settings.review_level = ReviewLevel::parse(word)
                 .ok_or_else(|| format!("--review-level is strict or balanced, not {word}"))?;
         }
+        settings.sender_memory = values.contains_key("sender-memory");
         Ok(settings)
     }
 

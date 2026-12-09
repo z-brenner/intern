@@ -185,6 +185,14 @@ pub enum RecordedReply {
 }
 
 impl RecordedReply {
+    /// The reply's token trace, when the live run kept one.
+    pub fn token_trace(&self) -> Option<&[TokenTraceEntry]> {
+        match self {
+            Self::Proposed { token_trace, .. } => token_trace.as_deref(),
+            Self::Failed { .. } => None,
+        }
+    }
+
     pub fn from_result(result: &EngineResult<ProposerReply>) -> Self {
         match result {
             Ok(reply) => Self::Proposed {

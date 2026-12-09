@@ -48,6 +48,7 @@ pub mod profile;
 pub mod prompt;
 pub mod retrieve;
 pub mod review_level;
+pub mod sender_memory;
 pub mod server;
 pub mod setup;
 pub mod slots;

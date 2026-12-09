@@ -27,7 +27,8 @@
 
 use std::{collections::BTreeMap, path::Path};
 
-use intern_engine::{DigestBudget, Engine};
+use intern_engine::sender_memory::{Confirmed, SenderMemory};
+use intern_engine::{DigestBudget, DocumentSource, Engine, PartyRelation};
 use serde_json::Value;
 
 use crate::{
@@ -121,6 +122,30 @@ pub fn replay_document(
     corpus: &Path,
     allow_stale: bool,
     settings: &EngineSettings,
+) -> DocumentRecord {
+    replay_document_with(
+        document,
+        recording,
+        manifest,
+        corpus,
+        allow_stale,
+        settings,
+        None,
+    )
+}
+
+/// [`replay_document`] with sender memory: the reading is settled against
+/// `memory` before it is scored, and a document left in review is then
+/// confirmed into it under its gold name, as the person reviewing it would
+/// name it ([`learn_from_gold`]).
+pub fn replay_document_with(
+    document: &GoldDocument,
+    recording: &Recording,
+    manifest: Option<&Manifest>,
+    corpus: &Path,
+    allow_stale: bool,
+    settings: &EngineSettings,
+    memory: Option<&mut SenderMemory>,
 ) -> DocumentRecord {
     let unscored = |status: &str, error: Option<String>| {
         let mut record = DocumentRecord::for_document(document, status);
@@ -254,11 +279,18 @@ pub fn replay_document(
             .collect();
         return record;
     }
+    let mut result = result;
+    let mut settled = None;
+    if let (Some(memory), Ok(analysis)) = (memory.as_deref(), result.as_mut()) {
+        let date_min = last_trace(&recorded.exchanges, &exchanges)
+            .and_then(intern_engine::client::date_token_min);
+        settled = Some(memory.settle(analysis, source, date_min, settings.min_token_confidence));
+    }
     let (status, error, analysis) = match &result {
         Ok(analysis) => (COMPLETED, None, Some(analysis)),
         Err(error) => (MODEL_FAILED, Some(error.code().as_str().to_owned()), None),
     };
-    scored_record(
+    let mut record = scored_record(
         document,
         Observation {
             status,
@@ -276,7 +308,89 @@ pub fn replay_document(
             replayed: true,
             stale,
         },
-    )
+    );
+    if let Some(memory) = memory {
+        record.sender_memory = settled;
+        if let Some(analysis) = analysis
+            && record.readiness.as_deref() != Some("ready")
+        {
+            learn_from_gold(memory, source, document, analysis, &record);
+        }
+    }
+    record
+}
+
+/// The token trace of the reply the engine ended on: the recorded reply to
+/// the last prompt it sent.
+fn last_trace<'a>(
+    recorded: &'a [crate::recording::Exchange],
+    sent: &[crate::recording::Exchange],
+) -> Option<&'a [intern_engine::TokenTraceEntry]> {
+    let last = sent.last()?;
+    recorded
+        .iter()
+        .rev()
+        .find(|exchange| exchange.prompt_sha256 == last.prompt_sha256)
+        .and_then(|exchange| exchange.reply.token_trace())
+}
+
+/// Confirms `document` into `memory` as a person reviewing `analysis`
+/// would name it: they keep each part of the reading the gold accepts - the
+/// parties with their joining word, the type, the date, as the record's own
+/// scores judge them - and write the gold's own for each part it does not.
+/// A gold with no parties or no joining word it can read confirms what it
+/// has.
+pub fn learn_from_gold(
+    memory: &mut SenderMemory,
+    source: &DocumentSource,
+    document: &GoldDocument,
+    analysis: &intern_engine::DocumentAnalysis,
+    record: &DocumentRecord,
+) {
+    let gold = &document.gold;
+    let right = |score: &str| {
+        record
+            .scores
+            .get(score)
+            .and_then(serde_json::Value::as_bool)
+            == Some(true)
+    };
+    let proposal = &analysis.proposal;
+    let (relation, parties) = if right("parties_correct") && right("relation_correct") {
+        (proposal.party_relation, proposal.parties.clone())
+    } else {
+        let relation = gold
+            .party_relation
+            .as_deref()
+            .and_then(|word| {
+                PartyRelation::ALL
+                    .into_iter()
+                    .find(|relation| relation.as_str() == word)
+            })
+            .unwrap_or_default();
+        (relation, gold.parties.clone().unwrap_or_default())
+    };
+    let document_type = if right("type_correct") {
+        proposal.document_type.as_deref()
+    } else {
+        gold.document_type.as_deref()
+    };
+    let date_kept = proposal.document_date.as_deref().is_some_and(|date| {
+        gold.document_date.as_deref() == Some(date)
+            || gold
+                .acceptable_dates
+                .iter()
+                .any(|accepted| accepted == date)
+    });
+    memory.learn(
+        source,
+        &Confirmed {
+            relation,
+            parties: &parties,
+            document_type,
+            date_kept,
+        },
+    );
 }
 
 /// The recording's timings, with every metric this build knows present.

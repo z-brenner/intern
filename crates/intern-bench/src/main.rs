@@ -14,7 +14,7 @@
 //!                  [--pipeline evidence|digest] [--id-style stable|ordinal]
 //!                  [--retrieval-tier auto|whole|small|normal|dense] [--context-tokens N]
 //!                  [--prompt-profile bonsai_2] [--min-token-confidence 0.5]
-//!                  [--review-level strict|balanced]
+//!                  [--review-level strict|balanced] [--sender-memory]
 //! intern-bench compare --before a.json --after b.json [--markdown diff.md] [--output diff.json]
 //! intern-bench report  --input report.json --markdown out.md
 //! intern-bench merge-recordings --base bench/recording.json --add new.json --output merged.json
@@ -49,7 +49,7 @@ const USAGE: &str = "usage:
                    [--pipeline evidence|digest] [--id-style stable|ordinal]
                    [--retrieval-tier auto|whole|small|normal|dense] [--context-tokens N]
                    [--prompt-profile bonsai_2] [--min-token-confidence X]
-                   [--review-level strict|balanced]
+                   [--review-level strict|balanced] [--sender-memory (with --replay)]
   intern-bench compare --before A.json --after B.json [--markdown DIFF.md] [--output DIFF.json]
   intern-bench report --input REPORT.json --markdown OUT.md
   intern-bench merge-recordings --base A.json --add B.json --output C.json
@@ -61,7 +61,13 @@ const USAGE: &str = "usage:
                    [--output SWEEP.json] [--markdown SWEEP.md] [--dump DIR]";
 
 /// Arguments that take no value.
-const FLAGS: &[&str] = &["allow-stale", "no-warmup", "extract-only", "sweep"];
+const FLAGS: &[&str] = &[
+    "allow-stale",
+    "no-warmup",
+    "extract-only",
+    "sweep",
+    "sender-memory",
+];
 
 const RUN_KEYS: &[&str] = &[
     "corpus",
@@ -92,6 +98,7 @@ const RUN_KEYS: &[&str] = &[
     "prompt-profile",
     "min-token-confidence",
     "review-level",
+    "sender-memory",
     "bench-profile",
     "wire-output",
 ];
@@ -255,6 +262,7 @@ fn run_options(values: &HashMap<String, String>) -> Result<RunOptions, String> {
                 "context-tokens",
                 "prompt-profile",
                 "review-level",
+                "sender-memory",
                 "bench-profile",
                 "wire-output",
             ],
@@ -269,6 +277,9 @@ fn run_options(values: &HashMap<String, String>) -> Result<RunOptions, String> {
     } else {
         if values.contains_key("allow-stale") {
             return Err("--allow-stale is for --replay".to_owned());
+        }
+        if values.contains_key("sender-memory") {
+            return Err("--sender-memory is for --replay".to_owned());
         }
         Mode::Live {
             options: LiveOptions {
@@ -417,6 +428,37 @@ mod tests {
             let error = options_error(&[&base[..], &["--worker", "w"], extra].concat());
             assert!(error.contains(refused), "{error}");
         }
+    }
+
+    /// Sender memory is a replay's alone: off unless asked for, and refused
+    /// for a live run.
+    #[test]
+    fn sender_memory_is_an_option_of_a_replay() {
+        let base = ["--corpus", "c", "--gold", "g.json"];
+        let replay = [&base[..], &["--replay", "r.json"]].concat();
+        assert!(!options(&replay).unwrap().engine.sender_memory);
+        assert!(
+            options(&[&replay[..], &["--sender-memory"]].concat())
+                .unwrap()
+                .engine
+                .sender_memory
+        );
+        let live = options_error(
+            &[
+                &base[..],
+                &[
+                    "--worker",
+                    "w",
+                    "--endpoint",
+                    "http://127.0.0.1:1",
+                    "--api-key",
+                    "k",
+                    "--sender-memory",
+                ],
+            ]
+            .concat(),
+        );
+        assert!(live.contains("--sender-memory is for --replay"), "{live}");
     }
 
     /// The review level is read for a replay or a live run, strict when it
