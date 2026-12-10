@@ -2074,6 +2074,15 @@ fn validate_reading(
     {
         push(&mut reasons, ReviewReason::PartyUnsupported);
     }
+    // With party identity checks on ([`crate::party_identity`]), a name
+    // whose party identifies no one waits for a person: a body named by
+    // its kind alone - "City Council", "Board of Directors", "Trust
+    // Board" - with no word that says whose it is. Every city has a
+    // council; the one a document belongs to is named elsewhere on it
+    // ("Columbia, IL"), and a person supplies it.
+    if crate::party_identity::enabled() && relation.parties.iter().any(|name| names_no_one(name)) {
+        push(&mut reasons, ReviewReason::PartyUnsupported);
+    }
     // So does a name that gives an organization read from one coined word
     // under the addressee: its place and its shape say it is the
     // organization ("PacifiCorp"), and a word the extraction ran together
@@ -4985,9 +4994,11 @@ impl LetterLayout {
             // of Rail / Transport Scotland").
             let mut under_a_post = false;
             let mut found = None;
+            let mut found_at = None;
             let mut shaped = false;
             let street = |raw: &str| is_address_line(raw) && !is_organization(raw);
             for (at, raw) in below.iter().take(5).enumerate() {
+                found_at = Some(at);
                 if street(raw) {
                     break;
                 }
@@ -5034,6 +5045,45 @@ impl LetterLayout {
                     found = Some(line.to_owned());
                     shaped = true;
                     break;
+                }
+            }
+            // An address names its units from the smallest out: the person,
+            // their division, the body the division belongs to, then the
+            // street ("Michael Howe / Abandoned Mine Lands Division / North
+            // Dakota Public Service Commission / 600 East Boulevard Ave.").
+            // A part of an organization is not the party a letter goes to:
+            // the whole is. Where the line found names a part, a line below
+            // it and above the street that names an organization, and no
+            // part, is the one the letter is addressed to. An address that
+            // writes the company first and its department after ("Acme
+            // Ltd / Legal Department") keeps the company, which is no part.
+            if crate::party_identity::enabled()
+                && !shaped
+                && let (Some(part), Some(at)) = (found.as_deref(), found_at)
+                && names_a_part(part)
+            {
+                let whole = below
+                    .iter()
+                    .take(5)
+                    .skip(at + 1)
+                    .take_while(|raw| !street(raw))
+                    .map(|raw| raw.trim_end_matches([',', ';', '|', '\\']).trim())
+                    .take_while(|line| {
+                        holds_a_post(line)
+                            || !(people.contains(&normalize_loosely(line))
+                                || names_a_person(line)
+                                || looks_like_a_persons_name(line))
+                    })
+                    .filter(|line| !line.contains(':') && !holds_a_post(line))
+                    .find(|line| {
+                        (is_organization(line)
+                            || is_organization_name(line)
+                            || organization_line(line))
+                            && line.split_whitespace().count() <= ORGANIZATION_LINE_WORDS
+                            && !names_a_part(line)
+                    });
+                if let Some(whole) = whole {
+                    found = Some(whole.to_owned());
                 }
             }
             found
@@ -6104,6 +6154,118 @@ fn is_organization(name: &str) -> bool {
         .split_whitespace()
         .last()
         .is_some_and(|word| crate::cues::ORGANIZATION_ENDINGS.contains(&word))
+}
+
+/// Words a body is named by its kind with: what it is ("Council",
+/// "Board", "Committee"), what kind of place it serves ("City",
+/// "County", "Parish") and what kind of meeting or member it has
+/// ("Directors", "Trustees", "Planning"). None of them says whose body it
+/// is.
+const KIND_OF_BODY_WORDS: &[&str] = &[
+    "the",
+    "of",
+    "and",
+    "for",
+    "&",
+    "a",
+    "city",
+    "town",
+    "county",
+    "borough",
+    "village",
+    "parish",
+    "municipal",
+    "municipality",
+    "metropolitan",
+    "state",
+    "regional",
+    "local",
+    "district",
+    "community",
+    "council",
+    "councils",
+    "board",
+    "boards",
+    "committee",
+    "committees",
+    "commission",
+    "commissioners",
+    "department",
+    "dept",
+    "office",
+    "bureau",
+    "division",
+    "agency",
+    "authority",
+    "trust",
+    "directors",
+    "governors",
+    "trustees",
+    "members",
+    "staff",
+    "executive",
+    "standing",
+    "joint",
+    "full",
+    "special",
+    "select",
+    "advisory",
+    "general",
+    "planning",
+    "whole",
+    "governing",
+    "body",
+    "school",
+    "court",
+    "assembly",
+];
+
+/// Whether a party's name names a body by its kind alone - every word one
+/// of [`KIND_OF_BODY_WORDS`] - and so identifies no one: "City Council",
+/// "Board of Directors", "Committee of the Whole". A name with one word of
+/// its own ("Meath County Council", "Trust Board of Sligo") does.
+pub(crate) fn names_no_one(name: &str) -> bool {
+    let loose = normalize_loosely(name);
+    let name_words = loose.split_whitespace().collect::<Vec<_>>();
+    name_words
+        .iter()
+        .any(|word| !matches!(*word, "the" | "of" | "and" | "for" | "&" | "a"))
+        && name_words
+            .iter()
+            .all(|word| KIND_OF_BODY_WORDS.contains(word))
+}
+
+/// Nouns that name a part of an organization rather than the whole:
+/// "Abandoned Mine Lands Division", "Division of Water Quality", "Legal
+/// Department", "Office of the General Counsel".
+const PART_NOUNS: &[&str] = &[
+    "division",
+    "department",
+    "dept",
+    "branch",
+    "section",
+    "unit",
+    "office",
+    "bureau",
+    "directorate",
+    "team",
+    "program",
+    "programme",
+];
+
+/// Whether an organization's name names a part of one: headed by a
+/// [`PART_NOUNS`] word, at its end or before the "of", "for" or "on" that
+/// completes it.
+fn names_a_part(name: &str) -> bool {
+    let loose = normalize_loosely(name);
+    let name_words = loose.split_whitespace().collect::<Vec<_>>();
+    let head = name_words
+        .iter()
+        .position(|word| matches!(*word, "of" | "for" | "on"))
+        .unwrap_or(name_words.len());
+    name_words[..head]
+        .last()
+        .is_some_and(|word| PART_NOUNS.contains(word))
 }
 
 /// Nouns a public body's or a membership body's name is headed by, besides
@@ -21127,5 +21289,128 @@ Held on March 3, 2024 at the offices of Corvane Media Group LLC.";
             written_span(sentence, "acme widget company").as_deref(),
             Some("Acme Widget Company")
         );
+    }
+
+    #[test]
+    fn a_body_named_by_its_kind_alone_names_no_one() {
+        for name in [
+            "City Council",
+            "Board of Directors",
+            "Trust Board",
+            "Committee of the Whole",
+            "The County Commission",
+        ] {
+            assert!(names_no_one(name), "{name}");
+        }
+        for name in [
+            "Meath County Council",
+            "City of Columbia",
+            "Larkspur Planning Commission",
+            "Board of Governors of the Federal Reserve System",
+            "",
+            "of the",
+        ] {
+            assert!(!names_no_one(name), "{name}");
+        }
+    }
+
+    const REPORT_FOR_A_COUNCIL: &str = "Agenda Item Report\n\
+Date of Meeting: January 21, 2025\n\
+Item: Motion to approve payment of vouchers.\n\
+Please find attached the vouchers report for the January 21, 2025 City Council meeting.\n\n\
+Larkspur, IL By Fund";
+
+    /// With party identity checks on, a name whose one party is a body
+    /// named by its kind alone waits for a person; off, it is filed.
+    #[test]
+    fn party_identity_holds_a_name_that_identifies_no_one() {
+        let read = || {
+            facts_for(REPORT_FOR_A_COUNCIL, |index| ModelFacts {
+                document_type: Some("Agenda Item Report".into()),
+                type_evidence: vec![id_of(index, "Agenda Item Report")],
+                document_date: Some("2025-01-21".into()),
+                date_evidence: vec![id_of(index, "January 21, 2025")],
+                parties: vec![party(
+                    "City Council",
+                    Some(PartyRole::Employer),
+                    &[id_of(index, "City Council")],
+                )],
+                ..ModelFacts::default()
+            })
+            .0
+        };
+        let before = read();
+        assert_eq!(before.proposal.parties, vec!["City Council"]);
+        assert!(
+            !before.reasons.contains(&ReviewReason::PartyUnsupported),
+            "{:?}",
+            before.reasons
+        );
+        let _on = crate::party_identity::OnForThisThread::new();
+        let after = read();
+        assert_eq!(after.proposal.parties, vec!["City Council"]);
+        assert!(
+            after.reasons.contains(&ReviewReason::PartyUnsupported),
+            "{:?}",
+            after.reasons
+        );
+    }
+
+    const LETTER_TO_A_DIVISION: &str = "December 20, 2024\n\n\
+Marta Quill\n\
+Environmental Engineer\n\
+Reclaimed Lands Division\n\
+Larkspur Public Service Commission\n\
+600 East Boulevard Ave.\n\
+Larkspur, ND 58505\n\n\
+RE: Velmont Pit Dewatering\n\n\
+Dear Ms. Quill,\n\n\
+The Larkspur Department of Environmental Quality reviewed your letter of December 18, 2024.\n\n\
+Sincerely,\n\n\
+Dallin Ross\n\
+Environmental Engineer";
+
+    /// An address names its units from the smallest out. With party
+    /// identity checks on, a letter to a person at a division of a
+    /// commission is filed to the commission; off, to the division.
+    #[test]
+    fn party_identity_addresses_a_letter_to_the_whole_organization() {
+        let read = || {
+            facts_for(LETTER_TO_A_DIVISION, |index| ModelFacts {
+                document_type: Some("Response Letter".into()),
+                type_evidence: vec![id_of(index, "Dear Ms. Quill")],
+                document_date: Some("2024-12-20".into()),
+                date_evidence: vec![id_of(index, "December 20, 2024")],
+                parties: vec![
+                    party(
+                        "Larkspur Department of Environmental Quality",
+                        Some(PartyRole::Issuer),
+                        &[id_of(index, "Larkspur Department")],
+                    ),
+                    party(
+                        "Marta Quill",
+                        Some(PartyRole::Addressee),
+                        &[id_of(index, "Marta Quill")],
+                    ),
+                ],
+                ..ModelFacts::default()
+            })
+            .0
+        };
+        let before = read();
+        let after = {
+            let _on = crate::party_identity::OnForThisThread::new();
+            read()
+        };
+        assert_eq!(before.proposal.parties, vec!["Reclaimed Lands Division"]);
+        assert_eq!(
+            after.proposal.parties,
+            vec!["Larkspur Public Service Commission"]
+        );
+        assert_eq!(after.proposal.party_relation, PartyRelation::To);
+        assert!(names_a_part("Reclaimed Lands Division"));
+        assert!(names_a_part("Division of Water Quality"));
+        assert!(!names_a_part("Larkspur Public Service Commission"));
+        assert!(!names_a_part("Department Store Holdings Inc"));
     }
 }
