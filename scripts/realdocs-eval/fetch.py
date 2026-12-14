@@ -36,7 +36,9 @@ invoices, memoranda, statements, reports and other documents from 133 hosts, ten
 sealed until a run is preregistered; or sample-heldout11.json, the twelfth, 258 orders, letters,
 reports, notices, contracts, memoranda, minutes and other documents from 127 hosts, ten of them
 series from one sender in one layout, gathered and read the same way, sealed until a run is
-preregistered. A live
+preregistered; or sample-heldout12.json, the thirteenth, 246 letters, reports, orders, notices,
+contracts, invoices and other documents from 114 hosts, ten of them series from one sender in one
+layout, gathered and read the same way, sealed until a run is preregistered. A live
 run then records and scores it like any corpus, with InternBench's own filename score:
 
     CORPUS=OUT_DIR/corpus GOLD=OUT_DIR/gold.json MANIFEST= MODEL=... LLAMA_SERVER=... \\
