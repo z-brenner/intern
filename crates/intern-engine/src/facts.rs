@@ -1223,6 +1223,50 @@ fn validate_reading(
         }
     }
     let class = DocumentClass::of(document_type.as_deref());
+    // A party read as the issuer or sender by its place on the first page
+    // alone may stand there as the one the document is written to or about
+    // ([`crate::party_direction`]): its role is then what the rest of the
+    // document's wording gives it.
+    if crate::party_direction::enabled() {
+        for party in &mut parties {
+            let Some(role) = party
+                .document_role
+                .filter(|role| matches!(role, PartyRole::Issuer | PartyRole::Sender))
+            else {
+                continue;
+            };
+            if party.copied
+                || party.role != Some(role)
+                || matches!(party.role_support, Support::Cited | Support::Context)
+            {
+                continue;
+            }
+            let Some(place) =
+                letterhead_alone(scope, &party.name, role, class, &facts.type_evidence)
+            else {
+                continue;
+            };
+            let layout = LetterLayout {
+                no_letterhead: true,
+                ..LetterLayout::of(scope)
+            };
+            // What the rest of the wording gives the party, else what its
+            // place says: an inside address the salutation greets is the
+            // addressee's, a caption says nothing of a role.
+            let other = labeled_role_in(scope, &party.name, &payees, layout);
+            match (other, place) {
+                (None, HeadPlace::InsideAddress) => {
+                    party.role = Some(PartyRole::Addressee);
+                    party.document_role = Some(PartyRole::Addressee);
+                    party.role_support = Support::Context;
+                }
+                _ => {
+                    party.document_role = other;
+                    party.role = other;
+                }
+            }
+        }
+    }
     // A record or a notice is kept for the side it is about, not sent to
     // it: a reply's bare "recipient" gives way to that side when the
     // document's own label names it so - "Prepared for Cobalt Basin Water
@@ -4601,6 +4645,16 @@ fn labeled_role(scope: &ValidationScope<'_>, name: &str) -> Option<PartyRole> {
 /// [`payee_lines`]) not labeling the party they pay ([`paid_on`]) as one
 /// the document is to.
 fn labeled_role_past(scope: &ValidationScope<'_>, name: &str, payees: &[u32]) -> Option<PartyRole> {
+    labeled_role_in(scope, name, payees, LetterLayout::of(scope))
+}
+
+/// [`labeled_role_past`], the first page read by `letter`.
+fn labeled_role_in(
+    scope: &ValidationScope<'_>,
+    name: &str,
+    payees: &[u32],
+    letter: LetterLayout,
+) -> Option<PartyRole> {
     let normalized = normalize(name);
     let loose = normalize_loosely(name);
     let naming = scope
@@ -4610,7 +4664,6 @@ fn labeled_role_past(scope: &ValidationScope<'_>, name: &str, payees: &[u32]) ->
                 || contains_whole(&normalize_loosely(&unit.text), &loose)
         })
         .collect::<Vec<_>>();
-    let letter = LetterLayout::of(scope);
     LABELED_ROLES.into_iter().find(|role| {
         naming.iter().any(|unit| {
             if payees.contains(&unit.ordinal)
@@ -4632,6 +4685,155 @@ fn labeled_role_past(scope: &ValidationScope<'_>, name: &str, payees: &[u32]) ->
         })
     })
 }
+
+/// Whether the only wording that reads `name` as the document's `role` -
+/// its issuer or sender - is its place at the head of the first page, and
+/// that place is no letterhead ([`crate::party_direction`]):
+///
+/// - a letter's inside address: a line of the same block names the one
+///   the salutation greets ("Cllr. Rob Stewart / Swansea Council" over
+///   "Dear Councillor Stewart");
+/// - a decision's caption: the block stands below the document's own
+///   title - the line the reply read its type from, a few words on the
+///   first page ("Order F25-34") - in a document of no known class, as an
+///   order or a ruling is.
+fn letterhead_alone(
+    scope: &ValidationScope<'_>,
+    name: &str,
+    role: PartyRole,
+    class: DocumentClass,
+    type_evidence: &[String],
+) -> Option<HeadPlace> {
+    let normalized = normalize(name);
+    let loose = normalize_loosely(name);
+    let layout = LetterLayout::of(scope);
+    let placed = LetterLayout {
+        no_letterhead: true,
+        ..layout
+    };
+    let units = scope
+        .context_units()
+        .filter(|unit| {
+            let header = table_header_line(scope, unit);
+            let reads = |letter| {
+                unit_supports_role(
+                    unit,
+                    header.as_deref(),
+                    &normalized,
+                    &loose,
+                    role,
+                    false,
+                    letter,
+                )
+            };
+            reads(layout) && !reads(placed)
+        })
+        .collect::<Vec<_>>();
+    // Some other wording - a label, a defined term - reads the role too.
+    let wording = scope.context_units().any(|unit| {
+        let header = table_header_line(scope, unit);
+        unit_supports_role(
+            unit,
+            header.as_deref(),
+            &normalized,
+            &loose,
+            role,
+            false,
+            placed,
+        )
+    });
+    if units.is_empty() || wording {
+        return None;
+    }
+    if let Some(surname) = greeted_surname(scope, layout) {
+        let addressed = units.iter().any(|unit| {
+            unit.text.lines().any(|line| {
+                let line = normalize_loosely(line);
+                !line.starts_with(&loose) && line.split_whitespace().any(|word| word == surname)
+            })
+        });
+        if addressed {
+            return Some(HeadPlace::InsideAddress);
+        }
+    }
+    if class != DocumentClass::Unknown {
+        return None;
+    }
+    let first_page = scope.index.units().iter().map(|unit| unit.page).min();
+    let head = units.iter().map(|unit| unit.ordinal).min();
+    type_evidence
+        .iter()
+        .filter_map(|id| scope.index.unit(id))
+        .any(|title| {
+            Some(title.page) == first_page
+                && !title.running
+                && head.is_some_and(|head| title.ordinal < head)
+                && words(&title.text).len() <= TITLE_WORDS
+                && !contains_whole(&normalize_loosely(&title.text), &loose)
+        })
+        .then_some(HeadPlace::Caption)
+}
+
+/// Where a party stands at the head of the first page, when it stands
+/// there in no letterhead ([`letterhead_alone`]).
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum HeadPlace {
+    /// In a letter's inside address, which the salutation greets.
+    InsideAddress,
+    /// In a decision's caption, under its title.
+    Caption,
+}
+
+/// Most words a document's title line holds: "Order F25-34",
+/// "Decision of the Board No. 2024-17".
+const TITLE_WORDS: usize = 8;
+
+/// The surname a letter's salutation greets, loosely normalized: "Dear
+/// Councillor Stewart" greets "stewart". `None` for a salutation that
+/// greets no one by name ("Dear Sir or Madam", "Dear Colleagues").
+fn greeted_surname(scope: &ValidationScope<'_>, layout: LetterLayout) -> Option<String> {
+    let (ordinal, at) = layout.salutation?;
+    let unit = scope
+        .index
+        .units()
+        .iter()
+        .find(|unit| unit.ordinal == ordinal)?;
+    let line = unit.text.lines().nth(at)?;
+    let loose = normalize_loosely(&line.replace(['|', '*', '#', '>', '_'], " "));
+    let rest = loose.strip_prefix("dear")?;
+    let last = rest.split_whitespace().last()?;
+    (last.chars().count() >= 3 && !UNNAMED_GREETINGS.contains(&last)).then(|| last.to_owned())
+}
+
+/// Last words of a salutation that greets no one by name.
+const UNNAMED_GREETINGS: &[&str] = &[
+    "sir",
+    "sirs",
+    "madam",
+    "colleague",
+    "colleagues",
+    "all",
+    "team",
+    "friend",
+    "friends",
+    "member",
+    "members",
+    "customer",
+    "customers",
+    "resident",
+    "residents",
+    "applicant",
+    "applicants",
+    "concern",
+    "partner",
+    "partners",
+    "stakeholder",
+    "stakeholders",
+    "neighbor",
+    "neighbors",
+    "neighbour",
+    "neighbours",
+];
 
 /// Whether a payment slip's "To:" line pays the party named `loose`,
 /// loosely normalized: what follows its "To" opens with the name, whole.
@@ -4745,6 +4947,10 @@ struct LetterLayout {
     /// sides against each other ("v.", "-against-") or labels one
     /// ("Plaintiff,").
     caption: Option<(u32, u32)>,
+    /// Read no unit as a letterhead: what the document's other wording
+    /// says of a party, its place on the page aside
+    /// ([`letterhead_alone`]).
+    no_letterhead: bool,
 }
 
 impl LetterLayout {
@@ -4823,6 +5029,7 @@ impl LetterLayout {
             dateline,
             salutation,
             caption,
+            no_letterhead: false,
         }
     }
 
@@ -5509,6 +5716,7 @@ fn unit_supports_role(
     // A caption's head or an address block - a person's line ("The Rt Hon
     // George Osborne MP") over the organization's - is no letterhead.
     if matches!(role, PartyRole::Issuer | PartyRole::Sender)
+        && !letter.no_letterhead
         && unit.features.position.letterhead
         && letter.before_dateline(unit)
         && !letter.in_caption(unit)
@@ -12958,6 +13166,131 @@ Dear Dr. Pemberton:\n\nPlease accept this letter as formal notice of my resignat
             outcome.facts.expect("facts").parties[0].role,
             Some(PartyRole::Issuer)
         );
+    }
+
+    /// Party direction checks ([`crate::party_direction`]): an inside
+    /// address the salutation greets, read as a letterhead where the real
+    /// letterhead is a picture, names who the letter is to.
+    #[test]
+    fn a_greeted_inside_address_is_no_letterhead_with_direction_checks() {
+        const LETTER: &str = "Cllr. Rhiannon Vale\nGlasbury Borough Council\n\n\
+Annual Letter 2024/25\n\nDear Councillor Vale\n\nI am pleased to provide you with \
+the Annual Letter for Glasbury Borough Council, which deals with the complaints my office \
+received about the Council last year.\n\nYours sincerely,\n\nOwain Pryce\nPublic Services Ombudsman";
+        let read = || {
+            facts_for(LETTER, |index| ModelFacts {
+                document_type: Some("Annual Letter".into()),
+                type_evidence: vec![id_of(index, "Annual Letter 2024")],
+                parties: vec![
+                    party(
+                        "Glasbury Borough Council",
+                        Some(PartyRole::Employer),
+                        &[id_of(index, "Cllr.")],
+                    ),
+                    party(
+                        "Owain Pryce",
+                        Some(PartyRole::Sender),
+                        &[id_of(index, "Owain")],
+                    ),
+                ],
+                ..ModelFacts::default()
+            })
+            .0
+        };
+        let council = |outcome: &ValidationOutcome| {
+            outcome
+                .facts
+                .as_ref()
+                .expect("facts")
+                .parties
+                .iter()
+                .find(|party| party.name == "Glasbury Borough Council")
+                .and_then(|party| party.role)
+        };
+        // Today's reading: the address block heads the page, so the
+        // council is read as the letter's sender.
+        let before = read();
+        assert_eq!(council(&before), Some(PartyRole::Issuer));
+        assert_eq!(before.proposal.party_relation, PartyRelation::From);
+        let _on = crate::party_direction::OnForThisThread::new();
+        let after = read();
+        assert_eq!(council(&after), Some(PartyRole::Addressee));
+        assert_eq!(after.proposal.party_relation, PartyRelation::To);
+        assert_eq!(
+            after.proposal.parties,
+            vec!["Glasbury Borough Council".to_owned()]
+        );
+    }
+
+    /// A decision's caption under its title names the body it is about,
+    /// not the office that issues it: with direction checks, no issuer is
+    /// read from it and the name waits for a person.
+    #[test]
+    fn a_name_under_a_decisions_title_is_no_issuer_with_direction_checks() {
+        const ORDER: &str = "Order F26-11\n\nCITY OF HARROWGATE\n\nMarin Teague\nAdjudicator\n\n\
+April 3, 2026\n\nSummary: An applicant requested access from the City of Harrowgate (City) \
+to records about a meeting. The adjudicator ordered the City to give the applicant access \
+to some of the information.";
+        let read = || {
+            facts_for(ORDER, |index| ModelFacts {
+                document_type: Some("Order F26-11".into()),
+                type_evidence: vec![id_of(index, "Order F26-11")],
+                document_date: Some("2026-04-03".into()),
+                date_evidence: vec![id_of(index, "April 3")],
+                parties: vec![party(
+                    "City of Harrowgate",
+                    Some(PartyRole::Employer),
+                    &[id_of(index, "CITY OF")],
+                )],
+                ..ModelFacts::default()
+            })
+            .0
+        };
+        let before = read();
+        assert_eq!(before.proposal.party_relation, PartyRelation::From);
+        let _on = crate::party_direction::OnForThisThread::new();
+        let after = read();
+        assert_ne!(after.proposal.party_relation, PartyRelation::From);
+        assert_eq!(after.status, ProposalStatus::NeedsReview);
+    }
+
+    /// Direction checks leave a real letterhead alone: an organization
+    /// over the title, or over a dateline and an inside address that
+    /// greets someone else, still sends the document.
+    #[test]
+    fn a_letterhead_over_the_title_or_another_address_stays_the_sender() {
+        let _on = crate::party_direction::OnForThisThread::new();
+        const ORDER: &str = "ALDERMERE WATER DISTRICT\n\nOrder 2026-04\n\nApril 3, 2026\n\n\
+The Board of Directors of the District orders that the rates in Schedule A take effect \
+on May 1, 2026.";
+        let (outcome, _) = facts_for(ORDER, |index| ModelFacts {
+            document_type: Some("Order 2026-04".into()),
+            type_evidence: vec![id_of(index, "Order 2026")],
+            document_date: Some("2026-04-03".into()),
+            date_evidence: vec![id_of(index, "April 3")],
+            parties: vec![party(
+                "Aldermere Water District",
+                Some(PartyRole::Employer),
+                &[id_of(index, "ALDERMERE")],
+            )],
+            ..ModelFacts::default()
+        });
+        assert_eq!(outcome.proposal.party_relation, PartyRelation::From);
+        const LETTER: &str = "Kestrel Freight Ltd\n\nMarch 2, 2026\n\nMs. Ana Lowe\n\
+Brightwell Foods\n14 Mill Road\n\nDear Ms. Lowe:\n\nWe write to confirm the revised \
+delivery schedule.\n\nSincerely,\n\nTomas Reyes";
+        let (outcome, _) = facts_for(LETTER, |index| ModelFacts {
+            document_type: Some("Letter".into()),
+            type_evidence: vec![id_of(index, "We write")],
+            parties: vec![party(
+                "Kestrel Freight Ltd",
+                Some(PartyRole::Employer),
+                &[id_of(index, "Kestrel")],
+            )],
+            ..ModelFacts::default()
+        });
+        let facts = outcome.facts.expect("facts");
+        assert_eq!(facts.parties[0].role, Some(PartyRole::Issuer));
     }
 
     #[test]
