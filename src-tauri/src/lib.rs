@@ -14,9 +14,20 @@ pub mod sharepoint_setup;
 pub mod startup;
 pub mod tray;
 
+/// Whether the app reads a party that stands at the head of page one only
+/// as a letter's inside address or under a decision's title as the one the
+/// document is to or about, not as its sender
+/// ([`intern_engine::party_direction`]). The bench keeps it off unless
+/// asked (`intern-bench run --party-direction`), so replays compare against
+/// the reading without it.
+const PARTY_DIRECTION_CHECKS: bool = true;
+
 pub fn run() {
     // First, so that even a panic inside Tauri's own setup leaves a record.
     startup::install_panic_hook();
+    // Before any document is read or a stored reading validated again, so
+    // every reading in this process is made under the same rules.
+    intern_engine::party_direction::set_enabled(PARTY_DIRECTION_CHECKS);
     let builder = tauri::Builder::default()
         // One Intern per machine, and registered first as the plugin
         // requires. Autostart at sign-in followed by a click on the shortcut

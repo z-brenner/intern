@@ -20,8 +20,9 @@
 //! already reads inside addresses; a caption leaves it with no role, and
 //! the name waits for a person.
 //!
-//! Off by default while it waits for a held-out test. The bench turns it
-//! on with `intern-bench run --party-direction`; the app does not yet.
+//! Off by default in the engine. The app turns it on at launch
+//! (`PARTY_DIRECTION_CHECKS` in `src-tauri/src/lib.rs`); the bench turns
+//! it on with `intern-bench run --party-direction`.
 
 use std::cell::Cell;
 use std::sync::atomic::{AtomicBool, Ordering};

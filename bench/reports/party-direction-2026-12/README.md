@@ -1,7 +1,7 @@
 # Party direction checks (December 2026)
 
-Off by default. The bench turns it on with `intern-bench run --party-direction`;
-the app does not yet. Flag off, every replay below is identical to `main`.
+Off by default in the engine and the bench (`intern-bench run --party-direction`);
+the app turns it on at launch (`PARTY_DIRECTION_CHECKS`). Flag off, every replay below is identical to `main`.
 
 ## The problem
 
