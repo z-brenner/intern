@@ -39,7 +39,7 @@ hand here): two held names change direction, both toward the true sender.
 | C | Filed (right / minor / really wrong) | Really wrong | CP90 bound |
 |---|---|---|---|
 | All 213 read | 26 (9 / 16 / 1) | 3.8% | 14.2% |
-| One-offs, 99 | 9 (4 / 4 / 1) | 11.1% | 36.8% |
+| One-offs, 118 | 9 (4 / 4 / 1) | 11.1% | 36.8% |
 | Series as units | 12 units, 1 wrong | 8.3% | 28.7% |
 
 The one really wrong filing is `real13-report-18`, Lisle Library District's 2024 cash
