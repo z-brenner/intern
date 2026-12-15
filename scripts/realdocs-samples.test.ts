@@ -51,6 +51,7 @@ async function samples(): Promise<[string, Document[]][]> {
   expect(names).toContain('sample-heldout9.json');
   expect(names).toContain('sample-heldout10.json');
   expect(names).toContain('sample-heldout11.json');
+  expect(names).toContain('sample-heldout12.json');
   return Promise.all(
     names.map(async (name): Promise<[string, Document[]]> => {
       const sample = JSON.parse(await readFile(`${SAMPLES}/${name}`, 'utf8'));
