@@ -3,6 +3,13 @@ export interface ReleaseNotes { version: string; changes: readonly string[] }
 
 export const releaseNotes: readonly ReleaseNotes[] = [
   {
+    version: '0.1.0-alpha.22',
+    // One change people can see (docs/releases/v0.1.0-alpha.22.md).
+    changes: [
+      'A name whose parties are in the document, but not which side each is on, now says "Party side unconfirmed" in review.',
+    ],
+  },
+  {
     version: '0.1.0-alpha.21',
     // Nothing in the window changed: this release tested a faster release
     // process (docs/releases/v0.1.0-alpha.21.md). One line, so someone
