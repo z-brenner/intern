@@ -14,7 +14,7 @@
 //!                  [--pipeline evidence|digest] [--id-style stable|ordinal]
 //!                  [--retrieval-tier auto|whole|small|normal|dense] [--context-tokens N]
 //!                  [--prompt-profile bonsai_2] [--min-token-confidence 0.5]
-//!                  [--review-level strict|balanced]
+//!                  [--review-level strict|balanced] [--party-direction]
 //! intern-bench compare --before a.json --after b.json [--markdown diff.md] [--output diff.json]
 //! intern-bench report  --input report.json --markdown out.md
 //! intern-bench merge-recordings --base bench/recording.json --add new.json --output merged.json
@@ -61,7 +61,13 @@ const USAGE: &str = "usage:
                    [--output SWEEP.json] [--markdown SWEEP.md] [--dump DIR]";
 
 /// Arguments that take no value.
-const FLAGS: &[&str] = &["allow-stale", "no-warmup", "extract-only", "sweep"];
+const FLAGS: &[&str] = &[
+    "allow-stale",
+    "no-warmup",
+    "extract-only",
+    "sweep",
+    "party-direction",
+];
 
 const RUN_KEYS: &[&str] = &[
     "corpus",
@@ -94,6 +100,7 @@ const RUN_KEYS: &[&str] = &[
     "review-level",
     "bench-profile",
     "wire-output",
+    "party-direction",
 ];
 
 fn main() {
@@ -112,7 +119,12 @@ fn dispatch(arguments: &[String]) -> Result<i32, String> {
         return Err(USAGE.to_owned());
     };
     match command.as_str() {
-        "run" => run(run_options(&parse(rest, RUN_KEYS)?)?),
+        "run" => {
+            let values = parse(rest, RUN_KEYS)?;
+            // Off by default: party direction checks wait for a held-out test.
+            intern_engine::party_direction::set_enabled(values.contains_key("party-direction"));
+            run(run_options(&values)?)
+        }
         "compare" => {
             let values = parse(rest, &["before", "after", "markdown", "output"])?;
             compare_reports(
