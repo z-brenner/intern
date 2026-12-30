@@ -848,3 +848,36 @@ alpha.13, alpha.14, alpha.17, alpha.18, alpha.19 and alpha.20 records were
 written under theirs, and says so rather than naming a person who did not
 look. Acceptance was recorded at `2026-11-18T04:48:51Z`. No acceptance from alpha.20 or an
 earlier release is carried forward.
+
+
+## Alpha.22 fresh capture — accepted by Claude Code under the maintainer's instruction
+
+Whole-product QA run `52487148240`, attempt `1`, completed successfully on
+main commit `2e6753ca9795b60ce612c23050854d3b776bb34d`.
+Release-input digest: `876fbb964907e2850f77d235f631512eb1a0f0b7f83ea46280882800bc3a648c`.
+Capture SHA-256: `01a6e62e660a13351be3b5a45be14227a1330e7cdad9698e2e82b4705904362c`.
+The committed capture is the exact 1536x1024 image from that artifact. The
+artifact's own digest was checked against the one GitHub reports, all twelve
+hashed files its manifest names were verified, and the release-input digest
+was recomputed on main and equals the one the run recorded. Model and
+installed-core gates passed, as did the update over alpha.14. The artifact
+correctly recorded rendered-fidelity acceptance as pending.
+
+This capture is byte for byte the accepted alpha.21 capture. That is the
+expected result: alpha.22's one app change, the review reason "Party side
+unconfirmed", does not appear in this frame, and the browser build's
+demonstration queue renders deterministically. The identity was checked from
+this run's own image, not assumed, and Claude Code still opened the image at
+full size. Everything alpha.21's record lists as checked holds: the privacy
+posture in the header, three distinct planes, status-first contiguous columns,
+date-first proposed filenames with em-dashes for absent values, icons as well
+as color for each status, the pinned actions with their shortcuts, and
+distinct filename focus and row selection. No unintended clipping, collisions
+or illegible text were observed. The new reason label is covered by unit
+tests, not by this frame.
+
+No person looked at this capture. The maintainer, Zachary Brenner, chose on a
+decision card in this session that Claude Code sign off on its own for this
+release only. This record is written under that instruction and says so
+rather than naming a person who did not look. Acceptance was recorded at
+`2026-12-30T09:03:27Z`. No acceptance from alpha.21 or an earlier release is carried forward.
